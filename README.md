@@ -1,97 +1,32 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# QuanLyDonHang Mobile
 
-# Getting Started
+Ứng dụng React Native (Android) cho màn hình **Đơn hàng**.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## API đang dùng
+- Base URL: `https://jaydev2205.click`
+- Endpoint đơn hàng: `GET /api/orders`
+- Hỗ trợ Bearer token (nhập trong app và lưu bằng AsyncStorage).
 
-## Step 1: Start Metro
+## Chạy app Android
+1. Cài dependencies:
+	- `npm install`
+2. Mở emulator Android hoặc cắm thiết bị Android thật (đã bật USB Debugging).
+3. Chạy app:
+	- `npm run android`
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## Tính năng đã có
+- Nhập và lưu token đăng nhập.
+- Tải danh sách đơn hàng từ API.
+- Kéo xuống để refresh.
+- Hiển thị lỗi khi API thất bại.
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+## Build APK không cần cài Android SDK trên máy
+Bạn có thể build APK trực tiếp trên GitHub Actions.
 
-```sh
-# Using npm
-npm start
+1. Push project này lên GitHub.
+2. Vào tab **Actions** của repo.
+3. Chạy workflow **Build Android APK**.
+4. Sau khi chạy xong, tải file artifact tên **QuanLyDonHang-debug-apk**.
 
-# OR using Yarn
-yarn start
-```
-
-## Step 2: Build and run your app
-
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
-
-```sh
-# Using npm
-npm run android
-
-# OR using Yarn
-yarn android
-```
-
-### iOS
-
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
-npm run ios
-
-# OR using Yarn
-yarn ios
-```
-
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
-
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
-
-## Step 3: Modify your app
-
-Now that you have successfully run the app, let's make changes!
-
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
-
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+APK sẽ nằm trong artifact với đường dẫn gốc:
+- `android/app/build/outputs/apk/debug/app-debug.apk`
